@@ -15,12 +15,13 @@
   url: https://dyad.ink
   tech: C++ / ESP32 / KiCad / 3D printing
 
-- name: TheUnduster
+- name: kicad-forge
   description: >-
-    Finds and removes dust and scratches from scanned film. A local macOS app
-    with on-device neural defect detection and LaMa inpainting.
-  url: https://github.com/acornelissen/TheUnduster
-  tech: Rust / Tauri / Svelte
+    Takes a KiCad board from an idea to a fab package. A coding agent does the
+    work, and a gate checks every stage. Every check exists because a real bug
+    shipped, or nearly did.
+  url: https://github.com/acornelissen/kicad-forge
+  tech: Python / KiCad / SKiDL
 
 - name: Two Bells
   description: >-
