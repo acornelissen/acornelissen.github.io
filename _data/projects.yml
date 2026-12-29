@@ -7,6 +7,14 @@
   tech: C++ / ESP32 / 3D printing
   stars: "150+"
 
+- name: dyad.ink
+  description: >-
+    A dual-screen e-ink reader that anyone can build. Opens as a spread and
+    closes like an actual book, with the cover and the time on a memory LCD
+    on the front.
+  url: https://dyad.ink
+  tech: C++ / ESP32 / KiCad / 3D printing
+
 - name: TheUnduster
   description: >-
     Finds and removes dust and scratches from scanned film. A local macOS app
