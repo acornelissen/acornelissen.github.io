@@ -4,6 +4,8 @@
     A LiDAR-powered, multi-format, lens coupled medium-format rangefinder
     camera. The second generation of the IDENTIDEM.design MRF.
   url: https://github.com/acornelissen/IDENTIDEM.design-MRF2
+  image: /assets/projects/mrf2.jpg
+  image_alt: The camera from the front, a black 3D-printed body with a blue grip and a large lens.
   tech: C++ / ESP32 / 3D printing
   stars: "150+"
 
@@ -13,6 +15,8 @@
     closes like an actual book, with the cover and the time on a memory LCD
     on the front.
   url: https://dyad.ink
+  image: /assets/projects/dyad-ink.jpg
+  image_alt: The reader standing half open, with a blank screen on each side of the hinge.
   tech: C++ / ESP32 / KiCad / 3D printing
 
 - name: Elmworth
@@ -21,6 +25,8 @@
     another, and keep them all moving across a painted countryside. Free for
     Mac, Windows and Linux.
   url: https://acornelissen.itch.io/elmworth
+  image: /assets/projects/elmworth.jpg
+  image_alt: A blue train crossing a brick viaduct beside a castle and a village.
   tech: Godot / GDScript
 
 - name: kicad-forge
@@ -29,6 +35,8 @@
     work, and a gate checks every stage. Every check exists because a real bug
     shipped, or nearly did.
   url: https://github.com/acornelissen/kicad-forge
+  image: /assets/projects/kicad-forge.jpg
+  image_alt: The kicad-forge logo, an orange anvil with circuit traces rising from it, on dark green.
   tech: Python / KiCad / SKiDL
 
 - name: Two Bells
@@ -37,6 +45,8 @@
     Britain, with the walk worked out, on an e-paper board by the door and a
     dashboard you run at home.
   url: https://github.com/acornelissen/twobells
+  image: /assets/projects/two-bells.jpg
+  image_alt: The dashboard saying Leave now for a train, above lists of the next trains and buses.
   tech: Python / Raspberry Pi / e-paper
 
 - name: HearthMage
@@ -44,4 +54,6 @@
     A LAN-only web app to control Farho Nexho and ELKAtherm electric heaters
     over their UDP protocol, with an optional Home Assistant MQTT bridge.
   url: https://github.com/acornelissen/hearthmage
+  image: /assets/projects/hearthmage.jpg
+  image_alt: The rooms page, with temperature controls for a living room and a bedroom.
   tech: Python / FastAPI / htmx

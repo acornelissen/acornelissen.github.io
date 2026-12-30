@@ -1,6 +1,7 @@
 {%- assign u = page.url -%}
 {%- assign u_root = u | slice: 0, 4 -%}
 {%- assign is_ph = false -%}{%- if u == '/ph.html' or u_root == '/ph/' -%}{%- assign is_ph = true -%}{%- endif -%}
+{%- assign is_ab = false -%}{%- if u == '/about.html' -%}{%- assign is_ab = true -%}{%- endif -%}
 {%- assign is_pr = false -%}{%- if u == '/projects.html' -%}{%- assign is_pr = true -%}{%- endif -%}
 <header class="site-nav" role="banner">
   <div class="wrapper">
@@ -8,6 +9,7 @@
       <a href="{{ "/" | relative_url }}">Home</a>
       <a href="/projects.html"{% if is_pr %} class="is-current" aria-current="page"{% endif %}>Projects</a>
       <a href="/ph.html"{% if is_ph %} class="is-current" aria-current="page"{% endif %}>Photography</a>
+      <a href="/about.html"{% if is_ab %} class="is-current" aria-current="page"{% endif %}>About</a>
     </nav>
     <div class="site-nav__rule" aria-hidden="true"></div>
   </div>

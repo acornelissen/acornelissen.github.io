@@ -108,6 +108,19 @@
   color: $body-secondary;
 }
 
+.about-text {
+  font-size: 17px;
+  font-weight: 300;
+  line-height: 30px;
+  margin-top: 24px;
+  max-width: 60ch;
+  color: $body-secondary;
+
+  p { margin: 0 0 24px; }
+  a { color: $accent-700; }
+  a:hover { color: $accent; }
+}
+
 .notfound-intro {
   font-size: 17px;
   font-weight: 300;
@@ -320,17 +333,39 @@ figcaption {
 
   a {
     display: grid;
-    grid-template-columns: 260px 1fr;
+    grid-template-columns: 260px 1fr 280px;
     align-items: start;
     gap: 0 64px;
     padding: 24px 0;
 
     &:hover .project-name { color: $accent; }
 
-    @include media-query($on-laptop) {
-      grid-template-columns: 1fr;
-      gap: 12px 0;
+    @include media-query(1000px) {
+      grid-template-columns: 1fr 240px;
+      grid-template-rows: auto 1fr;
+      gap: 12px 40px;
     }
+
+    @include media-query($on-palm) {
+      grid-template-columns: 1fr;
+      grid-template-rows: none;
+      gap: 16px 0;
+    }
+  }
+}
+
+.project-image {
+  @extend %thumb-frame;
+  aspect-ratio: 3 / 2;
+
+  @include media-query(1000px) {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+
+  @include media-query($on-palm) {
+    grid-column: 1;
+    grid-row: 1;
   }
 }
 
