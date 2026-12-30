@@ -15,6 +15,14 @@
   url: https://dyad.ink
   tech: C++ / ESP32 / KiCad / 3D printing
 
+- name: Elmworth
+  description: >-
+    A cosy railway signalling game. You're the signaller: hold one train, send
+    another, and keep them all moving across a painted countryside. Free for
+    Mac, Windows and Linux.
+  url: https://acornelissen.itch.io/elmworth
+  tech: Godot / GDScript
+
 - name: kicad-forge
   description: >-
     Takes a KiCad board from an idea to a fab package. A coding agent does the
