@@ -6,8 +6,9 @@
 {% for photo in photos %}
 {% assign caption = include.gallery.captions[photo.name] %}
 {% assign subject = caption | split: "[" | first | strip | default: include.gallery.title %}
+{% assign alt = include.gallery.alts[photo.name] | default: subject %}
 {% assign thumb = photo.path | replace_first: "/assets/", "/assets/thumbs/" %}
 {% assign photo_url = include.gallery.url | replace: ".html", "/" | append: photo.name | replace: ".jpg", ".html" %}
-<a href="{{ photo_url }}"><figure class="image"><img src="{{ thumb | relative_url }}" alt="{{ subject | escape }}"{% unless forloop.first %} loading="lazy" decoding="async"{% endunless %}>{% if caption %}{% include figcaption.html caption=caption %}{% endif %}</figure></a>
+<a href="{{ photo_url }}"><figure class="image"><img src="{{ thumb | relative_url }}" alt="{{ alt | escape }}"{% unless forloop.first %} loading="lazy" decoding="async"{% endunless %}>{% if caption %}{% include figcaption.html caption=caption %}{% endif %}</figure></a>
 {% endfor %}
 </div>

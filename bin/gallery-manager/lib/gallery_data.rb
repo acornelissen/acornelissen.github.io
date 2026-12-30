@@ -5,14 +5,16 @@ module GalleryManager
   # One gallery as described by _data/galleries.yml. Captions are an ordered
   # map of filename to caption text, and their order is only ever a mirror of
   # the filenames on disk -- the site itself takes display order from the
-  # filenames, not from this file.
+  # filenames, not from this file. Alts is a map of filename to a description
+  # of the picture for screen readers, holding only the photos that have one.
   class Gallery
-    attr_accessor :id, :url, :title, :section, :dir, :cover, :captions
+    attr_accessor :id, :url, :title, :section, :dir, :cover, :captions, :alts
     # Whether this gallery was separated from the one above it by a blank line.
     # Cosmetic, but preserving it keeps diffs to the lines that actually changed.
     attr_accessor :blank_before
 
-    def initialize(id:, url:, title:, section:, dir:, cover: nil, captions: {}, blank_before: false)
+    def initialize(id:, url:, title:, section:, dir:, cover: nil, captions: {}, alts: {},
+                   blank_before: false)
       @id = id
       @url = url
       @title = title
@@ -20,6 +22,7 @@ module GalleryManager
       @dir = dir
       @cover = cover
       @captions = captions
+      @alts = alts
       @blank_before = blank_before
     end
 
@@ -27,19 +30,17 @@ module GalleryManager
 
     def caption(name) = captions[name].to_s
 
-    # Rewrites the caption map so its keys are `names`, in that order, carrying
-    # each caption across from the name the photo had before.
+    # Rewrites the caption and alt maps so their keys are `names`, in that
+    # order, carrying each photo's text across from the name it had before.
     def rewrite_captions(names, renames: {})
-      previous = captions
-      @captions = names.to_h do |name|
-        old_name = renames.key(name) || name
-        [name, previous.fetch(old_name, "")]
-      end
+      old_names = names.to_h { |name| [name, renames.key(name) || name] }
+      @captions = old_names.transform_values { |old_name| captions.fetch(old_name, "") }
+      @alts = old_names.transform_values { |old_name| alts[old_name] }.compact
     end
 
     def to_h
       { "id" => id, "url" => url, "title" => title, "section" => section,
-        "dir" => dir, "cover" => cover, "captions" => captions }
+        "dir" => dir, "cover" => cover, "captions" => captions, "alts" => alts }
     end
   end
 
@@ -69,6 +70,7 @@ module GalleryManager
           id: record["id"], url: record["url"], title: record["title"],
           section: record["section"], dir: record["dir"], cover: record["cover"],
           captions: record["captions"] || {},
+          alts: record["alts"] || {},
           blank_before: index.positive? && blanks.fetch(record["id"], false)
         )
       end
@@ -134,11 +136,13 @@ module GalleryManager
       lines << "  section: #{scalar(gallery.section)}\n"
       lines << "  dir: #{scalar(gallery.dir)}\n"
       lines << "  cover: #{quote(gallery.cover)}\n" if gallery.cover
-      return lines << "  captions: {}\n" if gallery.captions.empty?
-
-      lines << "  captions:\n"
-      gallery.captions.each { |name, caption| lines << "    #{quote(name)}: #{quote(caption)}\n" }
+      lines << (gallery.captions.empty? ? "  captions: {}\n" : photo_text("captions", gallery.captions))
+      lines << photo_text("alts", gallery.alts) unless gallery.alts.empty?
       lines
+    end
+
+    def photo_text(key, entries)
+      "  #{key}:\n" + entries.map { |name, text| "    #{quote(name)}: #{quote(text)}\n" }.join
     end
 
     # Plain where the file already writes things plain, quoted where a plain

@@ -3,11 +3,20 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
+  {%- if page.gallery_id -%}
+    {%- assign og_gallery = site.data.galleries | where: "id", page.gallery_id | first -%}
+    {%- assign photo_subject = og_gallery.captions[page.photo] | split: "[" | first | strip | default: og_gallery.title -%}
+  {%- endif -%}
+
   {%- comment -%} Page title, description and share image, resolved once and reused. {%- endcomment -%}
   {%- if page.url == '/' -%}
     {%- assign page_title = "Albert Cornelissen" -%}
   {%- elsif page.post_title -%}
     {%- assign page_title = page.post_title | append: " / Albert Cornelissen" -%}
+  {%- elsif page.photo -%}
+    {%- assign page_title = photo_subject | append: " / Albert Cornelissen" -%}
+  {%- elsif page.gallery_id -%}
+    {%- assign page_title = og_gallery.section | append: " / " | append: og_gallery.title | append: " / Albert Cornelissen" -%}
   {%- elsif page.title -%}
     {%- assign page_title = page.title -%}
   {%- else -%}
@@ -15,9 +24,15 @@
   {%- endif -%}
   {%- assign og_title = page.post_title | default: page.title | default: site.title -%}
   {%- if page.url == '/' -%}{%- assign og_title = "Albert Cornelissen" -%}{%- endif -%}
-  {%- assign page_desc = page.excerpt | default: site.description | strip_html | normalize_whitespace | truncate: 160 -%}
+  {%- if page.photo -%}
+    {%- assign og_title = photo_subject -%}
+    {%- assign gallery_desc = og_gallery.alts[page.photo] -%}
+  {%- elsif page.gallery_id -%}
+    {%- assign og_title = og_gallery.section | append: " / " | append: og_gallery.title -%}
+    {%- assign gallery_desc = og_gallery.title | append: ". " | append: og_gallery.section | append: " photography by Albert Cornelissen." -%}
+  {%- endif -%}
+  {%- assign page_desc = gallery_desc | default: page.excerpt | default: site.description | strip_html | normalize_whitespace | truncate: 160 -%}
   {%- if page.gallery_id -%}
-    {%- assign og_gallery = site.data.galleries | where: "id", page.gallery_id | first -%}
     {%- assign og_img = page.photo | default: og_gallery.cover -%}
     {%- assign share_image = og_gallery.dir | append: og_img | absolute_url -%}
   {%- else -%}

@@ -50,6 +50,13 @@ caption line to paste. Then:
    uppercase gear line shown under the photo (commas and ` - ` become ` · `).
    Leaving the whole value empty (`"20.jpg": ""`) is fine for no caption.
 
+   Describe the picture for screen readers in the `alts:` block below it. A
+   photo with no entry there falls back to its caption title:
+
+   ```yaml
+   "20.jpg": "Two walkers on a moorland path."
+   ```
+
 2. Generate its page and record its dimensions:
 
    ```bash
@@ -70,7 +77,8 @@ bin/generate-photo-pages   # removes the orphaned page automatically
 bin/optimize-images dims   # drops the stale dimensions entry
 ```
 
-Also delete that photo's `"20.jpg":` line from the gallery's `captions:` block.
+Also delete that photo's `"20.jpg":` lines from the gallery's `captions:` and
+`alts:` blocks.
 
 ## Add a whole new gallery
 

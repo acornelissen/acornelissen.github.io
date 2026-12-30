@@ -10,6 +10,7 @@ layout: default
 {% for p in photos %}{% if p.name == page.photo %}{% assign photo_index = forloop.index0 %}{% endif %}{% endfor %}
 {% assign caption = gallery.captions[page.photo] %}
 {% assign subject = caption | split: "[" | first | strip | default: gallery.title %}
+{% assign alt = gallery.alts[page.photo] | default: subject %}
 {% assign position = photo_index | plus: 1 %}
 
 {% include breadcrumbs.html parent="Photography" parent_url="/ph.html" parent2=gallery.title parent2_url=gallery.url %}
@@ -18,7 +19,7 @@ layout: default
   {%- assign photo_src = gallery.dir | append: page.photo -%}
   {%- assign photo_dim = site.data.image_dims[photo_src] -%}
   <figure class="image">
-    <img src="{{ photo_src }}" alt="{{ subject | escape }}"{% if photo_dim %} width="{{ photo_dim | split: 'x' | first }}" height="{{ photo_dim | split: 'x' | last }}"{% endif %}>
+    <img src="{{ photo_src }}" alt="{{ alt | escape }}"{% if photo_dim %} width="{{ photo_dim | split: 'x' | first }}" height="{{ photo_dim | split: 'x' | last }}"{% endif %}>
     {% if caption %}{% include figcaption.html caption=caption %}{% endif %}
   </figure>
 

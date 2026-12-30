@@ -30,6 +30,12 @@ class ReorderTest < Minitest::Test
                    "03.jpg" => "Two" }, captions_of("mf-misc"))
   end
 
+  def test_alt_text_follows_its_photo
+    store.reorder_photos("mf-misc", %w[03.jpg 01.jpg 02.jpg])
+
+    assert_equal({ "02.jpg" => "A one.", "03.jpg" => "A two." }, gallery_record("mf-misc").alts)
+  end
+
   def test_the_cover_follows_its_photo
     store.reorder_photos("mf-misc", %w[03.jpg 01.jpg 02.jpg])
 
@@ -154,6 +160,12 @@ class CaptionAndCoverTest < Minitest::Test
     assert_equal "Rewritten [Mamiya C220 - HP5]", captions_of("mf-misc")["02.jpg"]
   end
 
+  def test_a_caption_change_keeps_the_alt_text
+    store.set_caption("mf-misc", "01.jpg", "Changed")
+
+    assert_equal({ "01.jpg" => "A one.", "02.jpg" => "A two." }, gallery_record("mf-misc").alts)
+  end
+
   def test_clears_a_caption_without_dropping_the_entry
     store.set_caption("mf-misc", "02.jpg", "")
 
@@ -203,6 +215,12 @@ class DeleteTest < Minitest::Test
     assert_equal %w[01.jpg 02.jpg], thumb_names("mf-misc")
     assert_equal %w[01.md 02.md], stub_names("mf-misc")
     assert_equal 2, captions_of("mf-misc").size
+  end
+
+  def test_takes_the_alt_text_with_it
+    store.delete_photo("mf-misc", "01.jpg")
+
+    assert_equal({ "01.jpg" => "A two." }, gallery_record("mf-misc").alts)
   end
 
   def test_closes_the_gap_by_renumbering
@@ -314,6 +332,13 @@ class MoveTest < Minitest::Test
 
     assert_equal "Two", captions_of("lf-misc")["02.jpg"]
     refute_includes captions_of("mf-misc").values, "Two"
+  end
+
+  def test_carries_the_alt_text_across
+    store.move_photo("mf-misc", "lf-misc", "02.jpg")
+
+    assert_equal "A two.", gallery_record("lf-misc").alts["02.jpg"]
+    assert_equal({ "01.jpg" => "A one." }, gallery_record("mf-misc").alts)
   end
 
   def test_renumbers_the_source_gallery_behind_it

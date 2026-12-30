@@ -79,6 +79,7 @@ module GalleryManager
 
         remove_files(gallery, name)
         gallery.captions.delete(name)
+        gallery.alts.delete(name)
         renames = renumber(gallery, remaining)
 
         gallery.cover = was_cover ? remaining.first && "01.jpg" : renames.fetch(gallery.cover, gallery.cover)
@@ -109,12 +110,14 @@ module GalleryManager
 
       new_name = copy_into(source, destination, name)
       destination.captions[new_name] = source.caption(name)
+      destination.alts[new_name] = source.alts[name] if source.alts.key?(name)
       destination.cover ||= new_name
 
       remaining = repo.photos_on_disk(source) - [name]
       was_cover = source.cover == name
       remove_files(source, name)
       source.captions.delete(name)
+      source.alts.delete(name)
       renames = renumber(source, remaining)
       source.cover = was_cover ? remaining.first && "01.jpg" : renames.fetch(source.cover, source.cover)
 

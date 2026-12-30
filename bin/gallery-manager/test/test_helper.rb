@@ -87,10 +87,12 @@ class FixtureRepo
     lines = +"- id: #{gallery[:id]}\n  url: #{gallery[:url]}\n  title: #{gallery[:title]}\n"
     lines << "  section: #{gallery[:section]}\n  dir: #{gallery[:dir]}\n"
     lines << "  cover: \"#{gallery[:cover]}\"\n"
-    return lines << "  captions: {}\n" if gallery[:captions].empty?
-
-    lines << "  captions:\n"
+    lines << (gallery[:captions].empty? ? "  captions: {}\n" : "  captions:\n")
     gallery[:captions].each { |name, caption| lines << "    \"#{name}\": \"#{caption}\"\n" }
+    return lines unless gallery[:alts]
+
+    lines << "  alts:\n"
+    gallery[:alts].each { |name, alt| lines << "    \"#{name}\": \"#{alt}\"\n" }
     lines
   end
 end
@@ -147,7 +149,8 @@ module FixtureHelpers
       { id: "mf-misc", url: "/ph/mf/misc.html", title: "Random miscellany",
         section: "Medium format", dir: "/assets/ph/mf/misc/", cover: "01.jpg",
         captions: { "01.jpg" => "One [Pentax 67 - HP5]", "02.jpg" => "Two",
-                    "03.jpg" => "Three [Hasselblad]" } },
+                    "03.jpg" => "Three [Hasselblad]" },
+        alts: { "01.jpg" => "A one.", "02.jpg" => "A two." } },
       { id: "mf-portraits", url: "/ph/mf/portraits.html", title: "Portraits",
         section: "Medium format", dir: "/assets/ph/mf/portraits/", cover: "02.jpg",
         captions: { "01.jpg" => "Alpha", "02.jpg" => "Beta" } },
